@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lace · Webs para bares y restaurantes. Se pagan una vez.</title>
+<meta name="description" content="Webs para bares y restaurantes: carta, horario, cómo llegar, reservas y pedidos por WhatsApp. Muestra gratis con tu carta real. Pago único de 200 €, sin cuotas.">
+<meta name="theme-color" content="#E7E3DA">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Lace · Webs para bares. Se pagan una vez.">
+<meta property="og:description" content="Muestra gratis con tu carta real. Pago único, sin cuotas.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--paper:#FBFAF6;--ink:#161616;--red:#E0352B;--counter:#E7E3DA;--soft:#5c5a55;--d:"Archivo",system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--counter);color:var(--ink);font-family:var(--m);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.display{font-family:var(--d);font-stretch:68%;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;margin:0}
+.eyebrow{margin:0;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.ink{filter:url(#ink)}
+.stamp{display:inline-block;border:4px solid var(--red);border-radius:10px;color:var(--red);font-family:var(--d);font-stretch:68%;font-weight:900;line-height:1}
+
+/* ticket */
+.ticket{background:var(--paper);position:relative;box-shadow:0 30px 40px -30px rgba(0,0,0,.35)}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/16px 16px,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/16px 16px}
+.ticket.top::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;background:linear-gradient(45deg,var(--paper) 50%,transparent 50%) 0 4px/16px 16px,linear-gradient(-45deg,var(--paper) 50%,transparent 50%) 0 4px/16px 16px}
+.dash{border-top:2px dashed var(--ink)}
+.line{display:flex;gap:10px}.line span:first-child{flex:1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 18px;border-radius:10px;font:600 16px/1.2 var(--m);text-decoration:none;text-align:center;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:transform .12s,box-shadow .12s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:var(--paper)}
+.btn.red:hover{box-shadow:0 4px 0 var(--ink)}
+.btn.paper{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
+.duo .btn{width:100%;white-space:nowrap}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(231,227,218,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{text-decoration:none}
+.logo .stamp{font-size:32px;padding:4px 14px;transform:rotate(-5deg)}
+.nav{display:flex;align-items:center;gap:26px;font-size:15px}
+.nav a.l{text-decoration:none}.nav a.l:hover{color:var(--red)}
+.nav .btn{min-height:44px;padding:10px 16px;font-size:15px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-block:56px 110px}
+.hero h1{font-size:clamp(3.2rem,8vw,6.8rem)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lede{margin:24px 0 30px;font-size:17px;max-width:46ch}
+.hero .note{margin:16px 0 0;font-size:13px;color:var(--soft)}
+.comanda{width:100%;padding:30px 30px 26px;font-size:15px;transform:rotate(2deg)}
+.comanda .head{text-align:center;line-height:1.3}
+.comanda .head b{font-family:var(--d);font-stretch:68%;font-weight:900;font-size:34px}
+.comanda .head small{display:block;font-size:12px;letter-spacing:.14em;margin-top:4px}
+.comanda .items{margin-top:14px;padding-top:12px;display:flex;flex-direction:column;gap:3px}
+.comanda .muted{color:var(--soft)}
+.comanda .total{margin-top:12px;padding-top:10px;font-weight:600;font-size:21px}
+.comanda .foot{margin:6px 0 0;text-align:center;font-size:12px;letter-spacing:.1em}
+.cwrap{position:relative;max-width:400px;width:100%;margin:0 auto}
+.cwrap .seal{position:absolute;right:-26px;top:-22px;transform:rotate(12deg);font-size:27px;padding:7px 12px;background:var(--paper)}
+.print{animation:print 1.1s cubic-bezier(.2,.8,.3,1) both .2s}
+@keyframes print{from{clip-path:inset(0 0 100% 0);transform:rotate(2deg) translateY(-24px)}to{clip-path:inset(0 0 -20px 0)}}
+.slam{animation:slam .45s cubic-bezier(.3,1.6,.5,1) both 1.25s}
+@keyframes slam{from{opacity:0;transform:rotate(30deg) scale(1.9)}}
+
+/* trabajos */
+.trabajos{background:var(--ink);color:var(--paper);padding:96px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(2.6rem,5vw,4.4rem)}
+.sec-head p{margin:0;font-size:15px;opacity:.8;max-width:40ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.work{display:flex;flex-direction:column;gap:16px}
+.phone{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:390/800;border-radius:34px;background:#000;border:8px solid #2b2b29;overflow:hidden}
+.phone iframe{position:absolute;top:0;left:0;width:390px;height:800px;border:0;transform-origin:0 0;background:#fff}
+.work .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:2px dashed var(--paper);font-size:14px}
+.work .meta a{text-decoration:none}.work .meta a:hover{color:var(--red)}
+.work .ok{color:var(--red);font-weight:600;letter-spacing:.06em}
+.work .what{margin:-6px 0 0;font-size:13px;opacity:.7}
+
+/* pasos */
+.pasos .wrap{display:grid;grid-template-columns:.8fr 1.6fr;gap:48px;padding-block:100px}
+.pasos h2{font-size:clamp(2.6rem,5vw,4.4rem)}
+.pasos ol{margin:0;padding:0;list-style:none;font-size:17px}
+.pasos li{display:flex;gap:20px;padding:20px 0}
+.pasos li:last-child{border-bottom:2px dashed var(--ink)}
+.pasos li b{color:var(--red);font-weight:600}
+
+/* quien */
+.quien .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-block:0 100px}
+.quien h2{font-size:clamp(2.4rem,4.4vw,3.9rem);margin:14px 0 18px}
+.quien p.t{margin:0;font-size:17px;max-width:50ch}
+.firma{max-width:420px;margin:0 auto;padding:30px 30px 26px;transform:rotate(-1.5deg);font-size:15px}
+.firma .line{padding:2px 0}
+
+/* pedir */
+.pedir{padding:20px 24px 120px;display:flex;justify-content:center}
+.pedir .ticket{width:100%;max-width:640px;padding:48px 32px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.pedir h2{font-size:clamp(2.6rem,6vw,4.2rem)}
+.pedir p{margin:0;max-width:42ch}
+.pedir small{font-size:12px;letter-spacing:.12em;color:var(--soft)}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 6px 0 var(--ink);transition:transform .15s}
+.wa:hover{transform:translateY(-2px)}
+.wa svg{width:28px;height:28px;fill:var(--paper)}
+
+@media (max-width:900px){
+  .hero .wrap,.pasos .wrap,.quien .wrap{grid-template-columns:1fr}
+  .hero .wrap{padding-block:28px 96px;gap:64px}
+  .grid3{grid-template-columns:1fr;gap:48px}
+  .nav a.l{display:none}
+  .pasos .wrap{gap:24px;padding-block:80px}
+  .quien .wrap{gap:40px}
+}
+@media (max-width:400px){
+  .duo .btn{font-size:14px;padding:12px 8px}
+  .comanda{padding:26px 22px 22px;font-size:14px}
+  .cwrap{position:relative;max-width:400px;width:100%;margin:0 auto}
+.cwrap .seal{right:-6px;font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.32" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+  <symbol id="wa-i" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo ink" href="#" aria-label="Lace, inicio"><span class="stamp">LACE</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a class="l" href="#trabajos">Trabajos</a>
+      <a class="l" href="#pasos">Cómo funciona</a>
+      <a class="l" href="#quien">Quién</a>
+      <a class="btn red" href="#pedir">Pide tu muestra</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Webs para bares y restaurantes</p>
+        <h1 class="display" style="margin-top:18px">Tu carta en el móvil de tus clientes. <em>Se paga una vez.</em></h1>
+        <p class="lede">Carta, horario, cómo llegar, reservas y pedidos por WhatsApp. Te preparo una muestra gratis con tu carta real y solo pagas si te gusta.</p>
+        <div class="duo">
+          <a class="btn red" href="#pedir">Quiero mi muestra</a>
+          <a class="btn" href="#trabajos">Ver trabajos</a>
+        </div>
+        <p class="note">Sin cuotas · Sin permanencia · Para bares de cualquier ciudad</p>
+      </div>
+      <div class="cwrap">
+        <div class="ticket comanda print" aria-label="Lo que incluye: web con tu carta, pedidos por WhatsApp, QR para cada mesa, dominio propio y cambios de carta. Total 200 euros, pago único.">
+          <div class="head"><b>LACE</b><small>COMANDA Nº 0241 · MESA: TU BAR</small></div>
+          <div class="items dash">
+            <div class="line"><span>1 × Web con tu carta</span><span>incl.</span></div>
+            <div class="line"><span>1 × Pedidos por WhatsApp</span><span>incl.</span></div>
+            <div class="line"><span>1 × QR para cada mesa</span><span>incl.</span></div>
+            <div class="line"><span>1 × Dominio propio</span><span>incl.</span></div>
+            <div class="line"><span>1 × Cambios de carta</span><span>incl.</span></div>
+            <div class="line muted"><span>Cuota mensual</span><span>0,00</span></div>
+          </div>
+          <div class="line total dash"><span>TOTAL</span><span>200,00 €</span></div>
+          <p class="foot">PAGO ÚNICO · SIN PERMANENCIA</p>
+        </div>
+        <span class="stamp seal ink slam" aria-hidden="true">MUESTRA GRATIS</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="trabajos" id="trabajos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="display">Pedidos servidos</h2>
+        <p>Webs reales de bares reales. Tócalas: funcionan aquí mismo.</p>
+      </div>
+      <div class="grid3">
+        <article class="work">
+          <div class="phone"><iframe title="Web de La Parada de Hoyo" src="https://laparadadehoyo.com/" loading="lazy" tabindex="-1"></iframe></div>
+          <div class="meta"><a href="https://laparadadehoyo.com/" target="_blank" rel="noopener">La Parada de Hoyo ↗</a><span class="ok">SERVIDO</span></div>
+          <p class="what">Restaurante · carta completa y reservas</p>
+        </article>
+        <article class="work">
+          <div class="phone"><iframe title="Web de Bar El Quilombo" src="https://barelquilombo.com/" loading="lazy" tabindex="-1"></iframe></div>
+          <div class="meta"><a href="https://barelquilombo.com/" target="_blank" rel="noopener">Bar El Quilombo ↗</a><span class="ok">SERVIDO</span></div>
+          <p class="what">Bar · carta, tapas y tarjeta de fidelidad</p>
+        </article>
+        <article class="work">
+          <div class="phone"><iframe title="Web de Buenazo!" src="https://lacespaindev-ux.github.io/buenazo/" loading="lazy" tabindex="-1"></iframe></div>
+          <div class="meta"><a href="https://lacespaindev-ux.github.io/buenazo/" target="_blank" rel="noopener">Buenazo! ↗</a><span class="ok">SERVIDO</span></div>
+          <p class="what">Cocina peruana · pedidos por WhatsApp y QR por mesa</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pasos" id="pasos">
+    <div class="wrap">
+      <h2 class="display">Así se pide</h2>
+      <ol>
+        <li class="dash"><b>01</b><span>Me dices el nombre de tu bar. Da igual la ciudad o el país: todo se hace por WhatsApp.</span></li>
+        <li class="dash"><b>02</b><span>En unos días tienes una muestra con tu carta, tus fotos y tu horario.</span></li>
+        <li class="dash"><b>03</b><span>Si te gusta, la publicamos con tu propio dominio. Si no, no pagas nada.</span></li>
+        <li class="dash"><b>04</b><span>Pagas una vez, 200 €. ¿Cambia la carta? Me escribes y la cambio.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="quien" id="quien">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Quién está detrás</p>
+        <h2 class="display">Una persona, no una plataforma</h2>
+        <p class="t">Soy Rubén, ingeniero informático. Hago cada web a mano para cada bar y me escribes directamente a mí cuando quieras cambiar algo. Sin centralitas ni tickets de soporte, salvo este.</p>
+      </div>
+      <div class="ticket firma">
+        <div class="line"><span>Atendido por</span><span>RUBÉN</span></div>
+        <div class="line"><span>Webs hechas a mano</span><span>100 %</span></div>
+        <div class="line"><span>Plantillas</span><span>0</span></div>
+        <div class="line"><span>Cuotas al mes</span><span>0,00 €</span></div>
+        <div class="line dash" style="margin-top:12px;padding-top:12px;font-weight:600"><span>Respuesta</span><span>EL MISMO DÍA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pedir" id="pedir">
+    <div class="ticket top">
+      <h2 class="display">¿Te la preparo?</h2>
+      <p>Escríbeme el nombre de tu bar y en unos días tienes tu muestra gratis.</p>
+      <a class="btn red" href="https://wa.me/34614443890?text=Hola%2C%20quiero%20una%20muestra%20gratis%20para%20mi%20bar%3A%20" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true" style="fill:currentColor"><use href="#wa-i"/></svg>Escribir por WhatsApp</a>
+      <small>LACEDEV.COM · GRACIAS POR SU VISITA</small>
+    </div>
+  </section>
+</main>
+
+<a class="wa" href="https://wa.me/34614443890?text=Hola%2C%20quiero%20una%20muestra%20gratis%20para%20mi%20bar%3A%20" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa-i"/></svg></a>
+
+<script>
+/* móviles de "Pedidos servidos": la web real a 390px, encogida al tamaño del marco */
+(function(){
+  function fit(){document.querySelectorAll('.phone').forEach(function(p){var f=p.querySelector('iframe');f.style.transform='scale('+(p.clientWidth/390)+')'})}
+  addEventListener('resize',fit);fit();
+})();
+</script>
+</body>
+</html>
